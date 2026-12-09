@@ -30,6 +30,11 @@ def test_default_asset_ids_match_public_hub_layout() -> None:
     assert hf_assets.DEFAULT_HF_REPO == "AI4PD/REXzyme"
     assert hf_assets.DEFAULT_CHECKPOINT.endswith("/checkpoint-90000")
     assert hf_assets.DEFAULT_TOKENIZER_AA.endswith("/tokenizer_aa")
-    assert hf_assets.DEFAULT_TOKENIZER_MOL.endswith("/tokenizer_smiles")
+    # checkpoint-90000's encoder reads SMILES ABPE ids 185-915, not the 2024
+    # model's character tokenizer (`tokenizer_smiles`, ids 0-184 = amino acids).
+    assert hf_assets.DEFAULT_TOKENIZER_MOL.endswith(
+        "/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset"
+    )
+    assert hf_assets.LEGACY_TOKENIZER_MOL.endswith("/tokenizer_smiles")
     assert hf_assets.TRAIN_JSON_NAME == "training_dataset.json"
     assert hf_assets.VAL_JSON_NAME == "validation_dataset.json"

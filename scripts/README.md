@@ -5,7 +5,8 @@ Thin wrappers around [`src/`](../src/). Run them from the repository root.
 The paper **model**, **tokenizers**, and **train/validation JSON** are on
 [Hugging Face: AI4PD/REXzyme](https://huggingface.co/AI4PD/REXzyme). Inference
 and training load those Hub ids directly (`checkpoint-90000`, `tokenizer_aa`,
-`tokenizer_smiles`). Use [`download_hf_assets.py`](download_hf_assets.py) only
+`tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset`). Use
+[`download_hf_assets.py`](download_hf_assets.py) only
 when you need the large JSON files on disk.
 
 ## Generate sequences (paper settings)
@@ -24,7 +25,7 @@ bash scripts/run_inference.sh
 | `OUTPUT_FOLDER` | `generation_output` |
 | `MODEL_PATH` | `AI4PD/REXzyme/checkpoint-90000` |
 | `TOKENIZER_AA` | `AI4PD/REXzyme/tokenizer_aa` |
-| `TOKENIZER_MOL` | `AI4PD/REXzyme/tokenizer_smiles` |
+| `TOKENIZER_MOL` | `AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset` |
 | `TOP_K` | `100` |
 | `TOP_P` | `1.0` |
 | `REPETITION_PENALTY` | `1.0` |

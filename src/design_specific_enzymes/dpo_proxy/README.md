@@ -43,7 +43,7 @@ python src/design_specific_enzymes/dpo_proxy/dpo_optimize_and_generate.py \
   --model_path /path/to/finetuned_model \
   --output_model_dir results/dpo_model \
   --tokenizer_aa AI4PD/REXzyme/tokenizer_aa \
-  --tokenizer_mol AI4PD/REXzyme/tokenizer_smiles \
+  --tokenizer_mol AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset \
   --activity_file /path/to/FDH_activity.csv \
   --sequence_column Seq \
   --proxy_column "Kcat/Km" \

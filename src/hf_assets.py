@@ -12,7 +12,14 @@ from pathlib import Path
 DEFAULT_HF_REPO = "AI4PD/REXzyme"
 DEFAULT_CHECKPOINT = f"{DEFAULT_HF_REPO}/checkpoint-90000"
 DEFAULT_TOKENIZER_AA = f"{DEFAULT_HF_REPO}/tokenizer_aa"
-DEFAULT_TOKENIZER_MOL = f"{DEFAULT_HF_REPO}/tokenizer_smiles"
+# checkpoint-90000 has one shared embedding table of 916 rows: ids 0-184 are the
+# amino-acid tokens, ids 185-915 the SMILES ABPE tokens (offset by 185). The encoder
+# therefore needs the offset ABPE tokenizer. `tokenizer_smiles` in the same repo is the
+# 2024 REXzyme's character-level tokenizer (that model has vocab_size 32128); it emits
+# ids 0-184, which checkpoint-90000 reads as amino acids - silently, since the ids are
+# in range. See LEGACY_TOKENIZER_MOL below.
+DEFAULT_TOKENIZER_MOL = f"{DEFAULT_HF_REPO}/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset"
+LEGACY_TOKENIZER_MOL = f"{DEFAULT_HF_REPO}/tokenizer_smiles"  # 2024 REXzyme only
 TRAIN_JSON_NAME = "training_dataset.json"
 VAL_JSON_NAME = "validation_dataset.json"
 

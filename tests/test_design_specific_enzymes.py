@@ -32,6 +32,9 @@ REL_SCRIPTS = "src/design_specific_enzymes/filtering_pipeline/scripts"
 
 TARGET_EC = "1.17.1.9"
 HUB_REPO = "AI4PD/REXzyme"
+# Encoder tokenizer of checkpoint-90000: SMILES ABPE tokens offset by 185.
+# Not `tokenizer_smiles`, which belongs to the 2024 REXzyme (see src/hf_assets.py).
+TOK_MOL_SUBFOLDER = "tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset"
 
 
 # --------------------------------------------------------------------------- helpers
@@ -80,7 +83,7 @@ def hub_tokenizers() -> Path:
     try:
         from huggingface_hub import snapshot_download
 
-        path = snapshot_download(HUB_REPO, allow_patterns=["tokenizer_aa/*", "tokenizer_smiles/*"])
+        path = snapshot_download(HUB_REPO, allow_patterns=["tokenizer_aa/*", f"{TOK_MOL_SUBFOLDER}/*"])
     except Exception as exc:  # network / hub problems are not code failures
         pytest.skip(f"Hugging Face Hub not reachable: {exc}")
     return Path(path)
@@ -242,7 +245,7 @@ def test_readme_tokenize_command_works_with_hub_ids(work: Path, hub_tokenizers: 
             sys.executable, "-m", "src.tokenize_dataset",
             "--dataset", data,
             "--tokenizer_aa", f"{HUB_REPO}/tokenizer_aa",
-            "--tokenizer_mol", f"{HUB_REPO}/tokenizer_smiles",
+            "--tokenizer_mol", f"{HUB_REPO}/{TOK_MOL_SUBFOLDER}",
             "--output_dir", work / "tokenized",
         ],
         cwd=ROOT,
@@ -592,12 +595,12 @@ def tiny_model(tmp_path_factory) -> Path:
 
     try:
         tok_dir = Path(
-            snapshot_download(HUB_REPO, allow_patterns=["tokenizer_aa/*", "tokenizer_smiles/*"])
+            snapshot_download(HUB_REPO, allow_patterns=["tokenizer_aa/*", f"{TOK_MOL_SUBFOLDER}/*"])
         )
     except Exception as exc:
         pytest.skip(f"Hugging Face Hub not reachable: {exc}")
     aa = transformers.AutoTokenizer.from_pretrained(tok_dir / "tokenizer_aa")
-    mol = transformers.AutoTokenizer.from_pretrained(tok_dir / "tokenizer_smiles")
+    mol = transformers.AutoTokenizer.from_pretrained(tok_dir / TOK_MOL_SUBFOLDER)
     config = transformers.T5Config(
         vocab_size=max(len(aa), len(mol)),
         d_model=32, d_ff=64, d_kv=8, num_heads=2, num_layers=1, num_decoder_layers=1,
@@ -614,7 +617,7 @@ def _dpo_args(model: Path, out_dir: Path, mode: str | None, fasta: Path, extra=(
         sys.executable, DPO / "dpo_optimize_and_generate.py",
         "--model_path", model, "--output_model_dir", out_dir,
         "--tokenizer_aa", f"{HUB_REPO}/tokenizer_aa",  # 3-part Hub id, as in the launcher
-        "--tokenizer_mol", f"{HUB_REPO}/tokenizer_smiles",
+        "--tokenizer_mol", f"{HUB_REPO}/{TOK_MOL_SUBFOLDER}",
         "--activity_file", DPO / "example_proxy_input.csv",
         "--proxy_column", "Kcat/Km", "--reaction", "CC(=O)O>>CCO",
         *(["--mode", mode] if mode else []),
@@ -632,7 +635,7 @@ def test_dpo_output_feeds_the_filtering_pipeline(work: Path, tiny_model: Path, m
 
     assert (work / "dpo_model" / "config.json").is_file()
     assert (work / "dpo_model" / "tokenizer_aa").is_dir()
-    assert (work / "dpo_model" / "tokenizer_smiles").is_dir()
+    assert (work / "dpo_model" / "tokenizer_mol").is_dir()
     headers = [l[1:] for l in fasta.read_text().splitlines() if l.startswith(">")]
     assert len(headers) == 4
     assert all(re.fullmatch(r"\d+_ppl_\d+\.\d+", h) for h in headers), headers

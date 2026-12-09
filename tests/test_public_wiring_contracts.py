@@ -45,7 +45,7 @@ def test_inference_wrapper_uses_paper_hub_defaults() -> None:
 
     assert "AI4PD/REXzyme/checkpoint-90000" in script
     assert "AI4PD/REXzyme/tokenizer_aa" in script
-    assert "AI4PD/REXzyme/tokenizer_smiles" in script
+    assert "AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset" in script
     assert "python -m src.inference" in script
     assert "TOP_K=${TOP_K:-100}" in script
     assert (ROOT / "src" / "inference.py").is_file()
@@ -84,7 +84,7 @@ def test_inference_tokenizer_subfolders_match_hub_layout() -> None:
     source = (ROOT / "src" / "inference.py").read_text(encoding="utf-8")
 
     assert 'default="tokenizer_aa"' in source
-    assert 'default="tokenizer_smiles"' in source
+    assert 'default="tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset"' in source
     assert "split_hf_subfolder_ref" in source
 
 

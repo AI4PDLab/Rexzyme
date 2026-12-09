@@ -16,8 +16,10 @@ FASTAs plus metadata already on disk.
 
 Wrappers: [`../scripts/run_inference.sh`](../scripts/run_inference.sh) (paper sampling) and [`../scripts/run_train.sh`](../scripts/run_train.sh).
 
-The paper checkpoint (`checkpoint-90000`), tokenizers (`tokenizer_aa`,
-`tokenizer_smiles`), and train/validation JSON live in the same Hub repo.
+The paper checkpoint (`checkpoint-90000`), tokenizers (`tokenizer_aa` and
+`tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset`), and train/validation JSON live
+in the same Hub repo. The repo also holds `tokenizer_smiles`, the 2024 REXzyme's
+character-level tokenizer: it is **not** the encoder tokenizer of `checkpoint-90000`.
 Tokenizers are Hugging Face `AutoTokenizer` checkpoints (Hub ids or local directories).
 
 ## Generate sequences
@@ -70,7 +72,7 @@ Required: `TOKENIZER_AA`, `TOKENIZER_MOL`, `MODEL_NAME_OR_PATH`.
 
 ```bash
 export TOKENIZER_AA=AI4PD/REXzyme/tokenizer_aa
-export TOKENIZER_MOL=AI4PD/REXzyme/tokenizer_smiles
+export TOKENIZER_MOL=AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset
 export MODEL_NAME_OR_PATH=AI4PD/REXzyme/checkpoint-90000   # fine-tune from paper checkpoint
 export DATASET=AI4PD/REXzyme
 bash scripts/run_train.sh

@@ -41,7 +41,8 @@ The paper **model**, **tokenizers**, and **train/validation datasets** are on
 |-------|------------------|
 | Paper checkpoint | `checkpoint-90000` |
 | Amino-acid tokenizer | `tokenizer_aa` |
-| SMILES tokenizer | `tokenizer_smiles` |
+| SMILES tokenizer | `tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset` |
+| SMILES tokenizer of the 2024 REXzyme (not for `checkpoint-90000`) | `tokenizer_smiles` |
 | Training set | `training_dataset.json` (JSONL) |
 | Validation set | `validation_dataset.json` (JSONL) |
 
@@ -75,7 +76,7 @@ Or call the Python script directly:
 python src/inference.py \
   --model_path AI4PD/REXzyme/checkpoint-90000 \
   --tokenizer_aa AI4PD/REXzyme/tokenizer_aa \
-  --tokenizer_mol AI4PD/REXzyme/tokenizer_smiles \
+  --tokenizer_mol AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset \
   --input_file data/generation_most.txt \
   --output_folder generation_output/generation_most \
   --top_k 100 \
@@ -136,7 +137,7 @@ Tokenize the Hub train/validation JSON and train:
 
 ```bash
 export TOKENIZER_AA=AI4PD/REXzyme/tokenizer_aa
-export TOKENIZER_MOL=AI4PD/REXzyme/tokenizer_smiles
+export TOKENIZER_MOL=AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset
 export MODEL_NAME_OR_PATH=AI4PD/REXzyme/checkpoint-90000
 export DATASET=AI4PD/REXzyme
 bash scripts/run_train.sh

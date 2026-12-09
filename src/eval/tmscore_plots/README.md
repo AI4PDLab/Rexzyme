@@ -67,7 +67,7 @@ Extract embeddings and nearest-neighbour distances
 ```bash
 python src/eval/embedding_distance/extract_encoder_embeddings.py \
   --model-path AI4PD/REXzyme/checkpoint-90000 \
-  --tokenizer-mol AI4PD/REXzyme/tokenizer_smiles \
+  --tokenizer-mol AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset \
   --train-file AI4PD/REXzyme \
   --output embeddings
 

@@ -52,7 +52,7 @@ If our data is already split into `train.json` / `val.json` files in one directo
 python -m src.tokenize_dataset \
   --dataset /path/to/your_splits_dir \
   --tokenizer_aa AI4PD/REXzyme/tokenizer_aa \
-  --tokenizer_mol AI4PD/REXzyme/tokenizer_smiles \
+  --tokenizer_mol AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset \
   --output_dir /path/to/tokenized_dataset
 ```
 
@@ -64,7 +64,7 @@ python -m src.tokenize_dataset \
   --data_files train=training_dataset.json \
   --data_files validation=validation_dataset.json \
   --tokenizer_aa AI4PD/REXzyme/tokenizer_aa \
-  --tokenizer_mol AI4PD/REXzyme/tokenizer_smiles \
+  --tokenizer_mol AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset \
   --output_dir /path/to/tokenized_dataset
 ```
 
@@ -79,7 +79,7 @@ Notes:
 
 ```bash
 export TOKENIZER_AA=/path/to/tokenizer_aa
-export TOKENIZER_MOL=/path/to/tokenizer_smiles
+export TOKENIZER_MOL=/path/to/tokenizer_ABPE_rexzyme_offset
 export MODEL_NAME_OR_PATH=/path/to/pretrained_rexzyme_checkpoint
 export LOCAL_DATASET_PATH=/path/to/your_splits_dir
 export TOKENIZED_DIR=/path/to/tokenized_dataset

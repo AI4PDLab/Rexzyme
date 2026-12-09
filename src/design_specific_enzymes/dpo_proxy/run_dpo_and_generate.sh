@@ -8,7 +8,7 @@ set -euo pipefail
 MODEL_PATH="${MODEL_PATH:-/path/to/finetuned_model}"
 OUTPUT_MODEL_DIR="${OUTPUT_MODEL_DIR:-results/dpo_model}"
 TOKENIZER_AA="${TOKENIZER_AA:-AI4PD/REXzyme/tokenizer_aa}"
-TOKENIZER_MOL="${TOKENIZER_MOL:-AI4PD/REXzyme/tokenizer_smiles}"
+TOKENIZER_MOL="${TOKENIZER_MOL:-AI4PD/REXzyme/tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset}"
 ACTIVITY_FILE="${ACTIVITY_FILE:-/path/to/activity.csv}"
 SEQUENCE_COLUMN="${SEQUENCE_COLUMN:-Seq}"
 PROXY_COLUMN="${PROXY_COLUMN:-Kcat/Km}"

@@ -113,8 +113,11 @@ if __name__ == '__main__':
                         help='Path or Hugging Face repo ID for SMILES tokenizer')
     parser.add_argument('--tokenizer_aa_subfolder', type=str, default="tokenizer_aa",
                         help='Subfolder when --tokenizer_aa is the model repo (AI4PD/REXzyme)')
-    parser.add_argument('--tokenizer_mol_subfolder', type=str, default="tokenizer_smiles",
-                        help='Subfolder when --tokenizer_mol is the model repo (AI4PD/REXzyme)')
+    parser.add_argument('--tokenizer_mol_subfolder', type=str,
+                        default="tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset",
+                        help='Subfolder when --tokenizer_mol is the model repo (AI4PD/REXzyme). '
+                             'checkpoint-90000 needs the offset ABPE tokenizer (ids 185-915); '
+                             "tokenizer_smiles is the 2024 model's character tokenizer")
     parser.add_argument('--top_k', default=100, type=int, help='K for top-k sampling')
     parser.add_argument('--top_p', default=1.0, type=float, help='Nucleus sampling threshold')
     parser.add_argument('--repetition_penalty', default=1.0, type=float,

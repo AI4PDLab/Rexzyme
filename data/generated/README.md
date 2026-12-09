@@ -3,7 +3,7 @@
 Sequences produced by Rexzyme for the paper reaction groups (25 sequences per reaction).
 Regenerate them with [`../../scripts/run_inference.sh`](../../scripts/run_inference.sh)
 (defaults: [AI4PD/REXzyme](https://huggingface.co/AI4PD/REXzyme) `checkpoint-90000`,
-`tokenizer_aa`, `tokenizer_smiles`).
+`tokenizer_aa`, `tokenizer_aa--ABPE_SMILES/tokenizer_ABPE_rexzyme_offset`).
 
 `output_topk100_file_N.fasta` contains the sequences for reaction `N` (0-based) in the matching file under [`data/`](../). `smiles_map.json` in each folder records the same FASTA-to-SMILES mapping.
 

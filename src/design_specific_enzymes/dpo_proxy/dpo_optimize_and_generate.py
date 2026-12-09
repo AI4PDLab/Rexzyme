@@ -223,7 +223,12 @@ def log_likelihood(
             truncation=True,
             return_tensors="pt",
         ).input_ids.to(device)
-        outputs = model(**inputs, labels=label_ids)
+        # Only the fields T5 accepts: the ABPE (BPE) tokenizer also returns
+        # token_type_ids, which T5ForConditionalGeneration.forward() rejects.
+        encoder_kwargs = {"input_ids": inputs["input_ids"]}
+        if "attention_mask" in inputs:
+            encoder_kwargs["attention_mask"] = inputs["attention_mask"]
+        outputs = model(**encoder_kwargs, labels=label_ids)
         # outputs.loss is mean NLL; negate to get mean log-likelihood
         all_ll.append(-outputs.loss.unsqueeze(0))
     return torch.cat(all_ll)
@@ -438,7 +443,10 @@ def main() -> None:
             out_dir.mkdir(parents=True, exist_ok=True)
             policy_model.save_pretrained(out_dir)
             tokenizer_aa.save_pretrained(out_dir / "tokenizer_aa")
-            tokenizer_mol.save_pretrained(out_dir / "tokenizer_smiles")
+            # Named tokenizer_mol, not tokenizer_smiles: whatever --tokenizer_mol was
+            # given is saved here, and for checkpoint-90000 that is the offset ABPE
+            # tokenizer, not the 2024 model's `tokenizer_smiles`.
+            tokenizer_mol.save_pretrained(out_dir / "tokenizer_mol")
             print(f"  → Saved best model to {out_dir}")
 
     if args.generate_after_dpo:
